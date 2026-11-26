@@ -1,222 +1,62 @@
-# 🔄 Công Cụ Chuyển Đổi Định Dạng Tệp - tanbaycu
+# File Converter Tool v2.0
 
-<img src="https://img.shields.io/badge/Phiên%20bản-13.01-blue?style=for-the-badge&logo=semver&logoColor=white" alt="Version"/>
-<img src="https://img.shields.io/badge/Cập%20nhật-25%2F3%2F2025-green?style=for-the-badge&logo=clockify&logoColor=white" alt="Update"/>
-<img src="https://img.shields.io/badge/Python-3.7%2B-yellow?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
-<img src="https://img.shields.io/badge/Trạng%20thái-Đang%20phát%20triển-red?style=for-the-badge&logo=github&logoColor=white" alt="Status"/>
+[![CI](https://github.com/tanbaycu/File-Converter-Tool/actions/workflows/ci.yml/badge.svg)](https://github.com/tanbaycu/File-Converter-Tool/actions/workflows/ci.yml)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-> Công cụ chuyển đổi đa định dạng tệp tin với giao diện dòng lệnh đơn giản và hiệu quả
+> **Modular Python CLI & library for converting between TXT, Markdown, HTML, CSV, JSON, DOCX, XLSX, and PDF — with zero-dependency core conversions and batch directory support.**
 
-## 📚 Thư viện và Công cụ
+---
 
-Cài đặt các thư viện cần thiết bằng lệnh sau:
+## Supported Conversion Matrix
+
+| Source | Targets |
+| --- | --- |
+| **TXT** | `md`, `html`, `docx`, `pdf` |
+| **MD** | `txt`, `html` |
+| **HTML** | `txt`, `md` |
+| **CSV** | `json`, `md`, `html`, `xlsx` |
+| **JSON** | `csv` |
+| **XLSX** | `csv`, `json` |
+| **DOCX** | `txt`, `pdf` |
+| **PDF** | `txt`, `html`, `docx` |
+
+*Core `TXT`, `MD`, `HTML`, `CSV`, and `JSON` conversions run purely on the Python standard library; optional rich-document formats (`DOCX`, `XLSX`, `PDF`) load dependencies lazily.*
+
+---
+
+## Quickstart
 
 ```bash
+git clone https://github.com/tanbaycu/File-Converter-Tool.git
+cd File-Converter-Tool
 pip install -r requirements.txt
 ```
 
-## ✨ Tính năng
+### CLI Usage
 
-### 📄 Chuyển đổi giữa các định dạng tệp sau:
+```bash
+# List all supported routes
+python converter.py --list-formats
 
-<table>
-  <tr>
-    <th>Từ \ Đến</th>
-    <th>PDF</th>
-    <th>DOCX</th>
-    <th>XLSX</th>
-    <th>TXT</th>
-    <th>CSV</th>
-    <th>MD</th>
-    <th>HTML</th>
-  </tr>
-  <tr>
-    <td><b>PDF</b></td>
-    <td>-</td>
-    <td>✅</td>
-    <td>✅</td>
-    <td>✅</td>
-    <td>❌</td>
-    <td>❌</td>
-    <td>❌</td>
-  </tr>
-  <tr>
-    <td><b>DOCX</b></td>
-    <td>✅</td>
-    <td>-</td>
-    <td>✅</td>
-    <td>❌</td>
-    <td>❌</td>
-    <td>❌</td>
-    <td>❌</td>
-  </tr>
-  <tr>
-    <td><b>XLSX</b></td>
-    <td>✅</td>
-    <td>✅</td>
-    <td>-</td>
-    <td>❌</td>
-    <td>✅</td>
-    <td>❌</td>
-    <td>❌</td>
-  </tr>
-  <tr>
-    <td><b>TXT</b></td>
-    <td>✅</td>
-    <td>✅</td>
-    <td>❌</td>
-    <td>-</td>
-    <td>❌</td>
-    <td>✅</td>
-    <td>❌</td>
-  </tr>
-  <tr>
-    <td><b>CSV</b></td>
-    <td>❌</td>
-    <td>❌</td>
-    <td>✅</td>
-    <td>❌</td>
-    <td>-</td>
-    <td>❌</td>
-    <td>❌</td>
-  </tr>
-  <tr>
-    <td><b>PPTX</b></td>
-    <td>✅</td>
-    <td>✅</td>
-    <td>❌</td>
-    <td>❌</td>
-    <td>❌</td>
-    <td>❌</td>
-    <td>❌</td>
-  </tr>
-  <tr>
-    <td><b>MD</b></td>
-    <td>❌</td>
-    <td>❌</td>
-    <td>❌</td>
-    <td>✅</td>
-    <td>❌</td>
-    <td>-</td>
-    <td>✅</td>
-  </tr>
-</table>
+# Convert a single file
+python converter.py ./notes.md --to html -o ./notes.html
 
+# Batch convert a folder
+python converter.py ./docs --batch --to pdf --output ./converted
 
-### 🛠️ Tính năng bổ sung:
-
-- ✅ Xử lý lỗi và ghi nhật ký cho mỗi quá trình chuyển đổi
-- ✅ Giao diện dòng lệnh thân thiện với người dùng
-- ✅ Hỗ trợ đường dẫn tệp với dấu phân cách thư mục (`\`)
-- ✅ Chuyển đổi liên tục nhiều tệp tin
-- ✅ Tự động phát hiện định dạng tệp nguồn
-
-
-## 🔧 Yêu cầu phi chức năng
-
-1. **Xử lý ngoại lệ**: Ngăn chặn ứng dụng bị crash khi gặp lỗi
-2. **Ghi nhật ký chi tiết**: Giúp dễ dàng gỡ lỗi và theo dõi quá trình
-3. **Cấu trúc mã mô-đun**: Dễ bảo trì và mở rộng
-4. **Sử dụng gợi ý kiểu**: Nâng cao khả năng đọc và bảo trì mã
-
-
-## ⚠️ Hạn chế
-
-1. **Phụ thuộc phần mềm**: Một số chuyển đổi (ví dụ: DOCX sang PDF) có thể yêu cầu Microsoft Word được cài đặt trên hệ thống
-2. **Chất lượng chuyển đổi**: Có thể phụ thuộc vào độ phức tạp của tệp gốc
-3. **Hiệu suất**: Có thể giảm khi xử lý các tệp lớn
-4. **Lỗi định dạng**: Có thể xảy ra đối với các tệp đầu vào được định dạng không chính xác
-
-
-## 🆕 Cập nhật mới
-
-### Phiên bản 12.13.58 (27/11/2024)
-
-- ✅ Thêm vòng lặp cho chuyển đổi liên tục
-- ✅ Thêm chuyển đổi DOCX -> XLSX
-- ✅ Cải thiện hỗ trợ định dạng nội dung nâng cao (đang phát triển)
-- ✅ Tối ưu hóa lỗi trong lần chuyển đổi đầu tiên
-- ✅ Cải thiện xử lý ngoại lệ với decorator `chuyen_doi_an_toan`
-- ✅ Thêm phương pháp thay thế cho chuyển đổi PDF sang DOCX
-
-
-
-## 📝 Hướng dẫn sử dụng
-
-1. **Chạy chương trình**:
-
-```shellscript
+# Launch interactive mode
 python converter.py
 ```
 
+---
 
-2. **Nhập đường dẫn tệp**:
+## Testing
 
-   1. Nhập đường dẫn đầy đủ đến tệp bạn muốn chuyển đổi
-   2. Sử dụng dấu `\` làm dấu phân cách thư mục
+```bash
+pip install -r requirements-dev.txt
+ruff check .
+pytest -v
+```
 
-
-
-3. **Chọn định dạng đích**:
-
-   1. Chương trình sẽ hiển thị các tùy chọn chuyển đổi có sẵn dựa trên định dạng tệp nguồn
-   2. Nhập số tương ứng với định dạng đích mong muốn
-
-
-
-4. **Xem kết quả**:
-
-   1. Chương trình sẽ thông báo kết quả chuyển đổi
-   2. Tệp đã chuyển đổi sẽ được lưu trong cùng thư mục với tệp nguồn
-
-## 👥 Đóng góp
-
-Chúng tôi rất hoan nghênh mọi đóng góp! Dưới đây là cách bạn có thể tham gia:
-
-<div class="contribution">
-  <div class="contribution-item">
-    <h4>🐛 Báo cáo lỗi</h4>
-    <p>Tạo issue mới trên GitHub với mô tả chi tiết về lỗi và cách tái tạo</p>
-  </div> <div class="contribution-item">
-    <h4>💡 Đề xuất tính năng</h4>
-    <p>Chia sẻ ý tưởng của bạn thông qua GitHub Issues hoặc Discussions</p>
-  </div> <div class="contribution-item">
-    <h4>🔧 Gửi Pull Request</h4>
-    <p>Đóng góp mã nguồn bằng cách fork repository và tạo pull request</p>
-  </div>
-</div>
-
-### Quy trình đóng góp
-
-1. Fork repository
-2. Tạo nhánh mới (`git checkout -b feature/amazing-feature`)
-3. Commit thay đổi (`git commit -m 'Add some amazing feature'`)
-4. Push lên nhánh của bạn (`git push origin feature/amazing-feature`)
-5. Mở Pull Request
-
-## 📌 Ghi chú
-
-*Mã nguồn vẫn đang trong quá trình phát triển và cải tiến. Phản hồi và đề xuất của bạn rất quý giá để hoàn thiện công cụ này. Cảm ơn sự hỗ trợ của bạn!*
-
-## 📞 Hỗ trợ & Liên hệ
-
-<div class="contact-grid">
-  <a href="https://t.me/tanbaycu" class="contact-item">
-    <img src="https://img.shields.io/badge/Telegram-@tanbaycu-blue?style=for-the-badge&logo=telegram" alt="Telegram"/>
-
-  </a>
-  <a href="https://github.com/username/file-converter-tool/issues" class="contact-item">
-    <img src="https://img.shields.io/badge/GitHub-Issues-gray?style=for-the-badge&logo=github" alt="GitHub Issues"/>
-    
-  </a>
-</div>
-
-<div align="center">
-  <img src="https://img.shields.io/badge/Made%20with-%E2%9D%A4%EF%B8%8F-red?style=for-the-badge" alt="Made with love"/>
-  <br/>
-  <p>© 2025 tanbaycu</p>
-  <p>
-    <a href="#top">⬆️ Về đầu trang</a>
-  </p>
-</div>
-
+Licensed under the [MIT License](LICENSE). See [SECURITY.md](SECURITY.md) for details.
