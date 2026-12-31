@@ -68,7 +68,9 @@ class ConversionRegistry:
             src_ext = item.suffix.lower().lstrip(".")
             if (src_ext, dst_ext) not in self._routes:
                 continue
-            target_dir = Path(output_dir) if output_dir else item.parent
+            target_dir = item.parent
+            if output_dir:
+                target_dir = Path(output_dir) / item.parent.relative_to(root)
             out_file = target_dir / f"{item.stem}.{dst_ext}"
             converted.append(self.convert_file(item, dst_ext, out_file))
         return converted
